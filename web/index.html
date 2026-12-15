@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Library Management System</h1>
+        <p>Welcome to our Library</p>
+    </header>
+
+    <nav>
+        <button onclick="showSection('dashboard')">Dashboard</button>
+        <button onclick="showSection('books')">Books</button>
+        <button onclick="showSection('members')">Members</button>
+        <button onclick="showSection('issue')">Issue / Return</button>
+    </nav>
+
+    <main>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="section active">
+            <h2>Dashboard</h2>
+            <p>Library Overview</p>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Total Books</h3>
+                    <p id="totalBooks">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Members</h3>
+                    <p id="totalMembers">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Issued Books</h3>
+                    <p id="issuedBooks">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOOKS -->
+        <section id="books" class="section">
+            <h2>Manage Books</h2>
+
+            <form id="bookForm">
+                <input type="number" id="bookId"
+                    placeholder="Book ID" required>
+
+                <input type="text" id="bookTitle"
+                    placeholder="Book Title" required>
+
+                <input type="text" id="bookAuthor"
+                    placeholder="Author Name" required>
+
+                <button type="submit">Add Book</button>
+            </form>
+
+            <h3>Search Book</h3>
+            <div class="search">
+                <input type="number" id="searchBookId"
+                    placeholder="Enter Book ID">
+                <button onclick="searchBook()">Search</button>
+            </div>
+
+            <div id="searchResult"></div>
+
+            <h3>All Books</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="bookTable"></tbody>
+            </table>
+        </section>
+
+        <!-- MEMBERS -->
+        <section id="members" class="section">
+            <h2>Member Registration</h2>
+
+            <form id="memberForm">
+                <input type="number" id="memberId"
+                    placeholder="Member ID" required>
+
+                <input type="text" id="memberName"
+                    placeholder="Member Name" required>
+
+                <input type="text" id="memberPhone"
+                    placeholder="Phone Number" required>
+
+                <button type="submit">Register Member</button>
+            </form>
+
+            <h3>Registered Members</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Member ID</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                    </tr>
+                </thead>
+                <tbody id="memberTable"></tbody>
+            </table>
+        </section>
+
+        <!-- ISSUE AND RETURN -->
+        <section id="issue" class="section">
+            <h2>Issue / Return Books</h2>
+
+            <div class="form-box">
+                <h3>Issue Book</h3>
+
+                <form id="issueForm">
+                    <input type="number" id="issueBookId"
+                        placeholder="Book ID" required>
+
+                    <input type="number" id="issueMemberId"
+                        placeholder="Member ID" required>
+
+                    <button type="submit">Issue Book</button>
+                </form>
+            </div>
+
+            <div class="form-box">
+                <h3>Return Book</h3>
+
+                <form id="returnForm">
+                    <input type="number" id="returnBookId"
+                        placeholder="Book ID" required>
+
+                    <button type="submit">Return Book</button>
+                </form>
+            </div>
+
+            <h3>Issue Records</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Book ID</th>
+                        <th>Book Title</th>
+                        <th>Member</th>
+                        <th>Issue Date</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="issueTable"></tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Library Management System | Java Mini Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
